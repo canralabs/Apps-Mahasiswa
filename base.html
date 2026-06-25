@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Apps Mahasiswa{% endblock %}</title>
+    <!-- Ditambahkan anti-cache sederhana untuk file CSS statis saat development -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    {% block styles %}{% endblock %}
+</head>
+<body>
+
+    <!-- Navigasi -->
+    <nav class="navbar">
+        <div class="nav-brand">Apps Mahasiswa</div>
+        <div class="nav-links">
+            {% if session.get('username') %}
+                <a href="{{ url_for('dashboard') }}">Dashboard</a>
+                <a href="{{ url_for('add_student') }}">Add</a>
+                <a href="{{ url_for('search_student') }}">Search</a>
+                <a href="{{ url_for('sort_student') }}">Sort</a>
+                <a href="{{ url_for('info_complexity') }}">Info</a>
+                <a href="{{ url_for('logout') }}" class="logout">Logout</a>
+            {% endif %}
+        </div>
+    </nav>
+
+    <!-- Konten Utama -->
+    <div class="container">
+        <!-- Bagian flash messages (Hanya satu tempat agar tidak duplikat) -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <!-- Tempat untuk menyisipkan konten dari halaman lain (dashboard, add, dll) -->
+        {% block content %}
+        {% endblock %}
+    </div>
+
+    <!-- Tempat jika butuh javascript spesifik di halaman tertentu -->
+    {% block scripts %}{% endblock %}
+</body>
+</html>

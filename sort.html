@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Sort - Apps Mahasiswa{% endblock %}
+
+{% block content %}
+<h1>Sort Mahasiswa</h1>
+<form method="POST" class="form">
+    <select name="sort_method">
+        <option value="bubble" {% if sorted and sorted.sort_method == 'bubble' %}selected{% endif %}>Bubble Sort (O(n²))</option>
+        <option value="insertion" {% if sorted and sorted.sort_method == 'insertion' %}selected{% endif %}>Insertion Sort (O(n²))</option>
+        <option value="selection" {% if sorted and sorted.sort_method == 'selection' %}selected{% endif %}>Selection Sort (O(n²))</option>
+        <option value="merge" {% if sorted and sorted.sort_method == 'merge' %}selected{% endif %}>Merge Sort (O(n log n))</option>
+        <option value="shell" {% if sorted and sorted.sort_method == 'shell' %}selected{% endif %}>Shell Sort (O(n²))</option>
+    </select>
+    <select name="sort_order">
+        <option value="asc" {% if sorted and sorted.sort_order == 'asc' %}selected{% endif %}>Ascending</option>
+        <option value="desc" {% if sorted and sorted.sort_order == 'desc' %}selected{% endif %}>Descending</option>
+    </select>
+    <button type="submit">Sort</button>
+</form>
+
+{% if sorted and sorted.count > 0 %}
+<h2>Hasil Pengurutan ({{ sorted.count }} mahasiswa)</h2>
+<p>Method: {{ sorted.sort_method }} | Urutan: {{ sorted.sort_order }} | Time Complexity: {{ sorted.time_complexity }} | Waktu: {{ sorted.sort_time }} detik</p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Nama</th>
+            <th>NIM</th>
+            <th>Program Studi</th>
+            <th>Usia</th>
+            <th>IPK</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for student in sorted.students %}
+        <tr>
+            <td>{{ student.get_nama() }}</td>
+            <td>{{ student.get_nim() }}</td>
+            <td>{{ student.get_program_studi() }}</td>
+            <td>{{ student.get_usia() }}</td>
+            <td>{{ student.get_ipk() }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endif %}
+{% endblock %}

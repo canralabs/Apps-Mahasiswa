@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}Search Mahasiswa - Apps Mahasiswa{% endblock %}
+
+{% block content %}
+<div class="search-page">
+    <h1>Pencarian Data Mahasiswa</h1>
+
+    <form method="POST" action="{{ url_for('search_student') }}" class="form search-form">
+        <div class="input-group">
+            <input type="text" name="search_key" placeholder="Ketik nama mahasiswa..." value="{{ results.search_key if results else '' }}" required autocomplete="off">
+        </div>
+
+        <div class="input-group">
+            <select name="search_method">
+                <option value="linear" {% if results and results.search_method == 'linear' %}selected{% endif %}>Linear Search (Berdasarkan Nama)</option>
+                <option value="binary" {% if results and results.search_method == 'binary' %}selected{% endif %}>Binary Search (Nama Harus Urut A-Z)</option>
+            </select>
+        </div>
+
+        <button type="submit">Cari Mahasiswa</button>
+    </form>
+
+    {% if results and results.search_key %}
+        <div class="search-meta">
+            <p>Hasil pencarian untuk: <strong>"{{ results.search_key }}"</strong></p>
+            <span class="badge info">Metode: {{ results.search_method | upper }}</span>
+            <span class="badge complexity">Time Complexity: {{ results.time_complexity }}</span>
+            <span class="badge time">Waktu Eksekusi: {{ "%.6f"|format(results.search_time) }} detik</span>
+        </div>
+
+        {% if results.count > 0 %}
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Nama</th>
+                        <th>NIM</th>
+                        <th>Program Studi</th>
+                        <th>Usia</th>
+                        <th>IPK</th>
+                        <th>Waktu Input</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in results.results %}
+                    <tr>
+                        <td>{{ item.student.get_nama() }}</td>
+                        <td>{{ item.student.get_nim() }}</td>
+                        <td>{{ item.student.get_program_studi() }}</td>
+                        <td>{{ item.student.get_usia() }}</td>
+                        <td>{{ item.student.get_ipk() }}</td>
+                        <td>{{ item.student.get_waktu_input() }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <div class="alert alert-error" style="margin-top: 20px; text-align: center;">
+                Mahasiswa dengan nama "{{ results.search_key }}" tidak ditemukan.
+            </div>
+        {% endif %}
+    {% endif %}
+</div>
+{% endblock %}

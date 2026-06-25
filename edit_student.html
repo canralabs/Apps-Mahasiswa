@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Edit Mahasiswa - Apps Mahasiswa{% endblock %}
+
+{% block content %}
+<h1>Edit Mahasiswa - Apps Mahasiswa</h1>
+<form method="POST" class="form">
+    <input type="text" name="nama" placeholder="Nama" value="{{ student.get_nama() }}" required>
+    <input type="text" name="nim" placeholder="NIM" value="{{ student.get_nim() }}" readonly>
+    <input type="text" name="program_studi" placeholder="Program Studi" value="{{ student.get_program_studi() }}" required>
+    <input type="number" name="usia" placeholder="Usia" value="{{ student.get_usia() }}" min="1" max="100" required>
+    <input type="number" name="ipk" placeholder="IPK" value="{{ student.get_ipk() }}" min="0" max="4" step="0.01" required>
+    <button type="submit">Update Data</button>
+</form>
+{% endblock %}
